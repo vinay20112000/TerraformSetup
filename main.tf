@@ -12,7 +12,7 @@ resource "aws_launch_template" "mylt" {
 }
 
 resource "aws_elb" "myelb" {
-    name = "terraform-LB"
+    name = "Terraform-LB"
     subnets = [aws_subnet.mysubnet1.id, aws_subnet.mysubnet2.id]
     security_groups = [aws_security_group.mysg.id]
     listener {
@@ -20,9 +20,6 @@ resource "aws_elb" "myelb" {
         instance_protocol = "http"
         lb_port = 80
         lb_protocol = "http"
-    }
-    tags {
-        Name = "Terraform-LB"
     }
 }
 

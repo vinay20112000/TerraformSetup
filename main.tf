@@ -8,7 +8,7 @@ resource "aws_launch_template" "mylt" {
         availability_zone = "us-east-1a"
     }
     vpc_security_group_ids = [aws_security_group.mysg.id]
-    user_data = filebase64("/root/terraform-codes/netflix.sh")
+    user_data = filebase64("/root/TerraformSetup/netflix.sh")
 }
 
 resource "aws_elb" "myelb" {

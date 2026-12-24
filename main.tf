@@ -4,11 +4,8 @@ resource "aws_launch_template" "mylt" {
     image_id = "ami-03bb220679d2049ac"
     instance_type = "t3.micro"
     key_name = "MyKeypair"
-    placement {
-        availability_zone = "us-east-1a"
-    }
     vpc_security_group_ids = [aws_security_group.mysg.id]
-    user_data = filebase64("/root/TerraformSetup/netflix.sh")
+    user_data = filebase64("${path.module}/netflix.sh")
 }
 
 resource "aws_elb" "myelb" {
@@ -27,6 +24,7 @@ resource "aws_autoscaling_group" "myasg" {
     name = "Terraform-ASG"
     launch_template {
         id = aws_launch_template.mylt.id
+        version = "$Latest"
     }
     min_size = 2
     max_size = 4
